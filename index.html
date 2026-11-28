@@ -163,25 +163,37 @@
   /* ---------- PID ---------- */
   .pid{padding-block:76px}
   .pid-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,4vw,48px);margin-top:34px;align-items:start}
-  .scope{background:#0f1a1d;border-radius:16px;padding:14px 14px 10px;box-shadow:0 14px 40px #0f10151f}
-  .scope canvas{width:100%;height:auto;display:block;aspect-ratio:16/9}
-  .scope .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#9fb3b8;font-family:var(--mono);font-size:12px;padding:8px 4px 0}
-  .ctrl{display:flex;flex-direction:column;gap:18px}
+  .scope{background:#0f1a1d;border-radius:16px;padding:12px 14px 10px;box-shadow:0 14px 40px #0f10151f}
+  .scope-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 4px 8px}
+  .goal{font-family:var(--mono);font-size:12px;color:#cfe3e6;background:#1b2b2f;border:1px solid #2b4247;border-radius:999px;padding:4px 10px}
+  .goal.ok{color:#0f1a1d;background:#7fd6a4;border-color:#7fd6a4}
+  .lin{font-family:var(--mono);font-size:12px;color:#9fb3b8;display:flex;align-items:center;gap:6px;cursor:pointer}
+  .scope canvas{width:100%;height:auto;display:block;aspect-ratio:3/2}
+  .scope .cap{display:flex;gap:14px;flex-wrap:wrap;color:#9fb3b8;font-family:var(--mono);font-size:12px;padding:8px 4px 0}
+  .scope .cap i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
+  .k-ref{background:#E8934A}.k-y{background:#5FCEDA}.k-u{background:#B9A6F2}.k-lin{background:#7c8f94}
+  .ctrl{display:flex;flex-direction:column;gap:16px}
+  .steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;font-size:14.5px;color:#111}
+  .steps span{margin-right:4px}
+  .steps button,.presets button{font-family:var(--body);font-size:13px;font-weight:600;border:1.5px solid #cfd6d7;background:#fff;color:#222;border-radius:999px;padding:6px 12px;cursor:pointer}
+  .steps button.on{background:var(--teal);border-color:var(--teal);color:#fff}
   .slider label{display:flex;justify-content:space-between;font-weight:600;font-size:14.5px;color:#111}
   .slider label output{font-family:var(--mono);color:var(--teal)}
   .slider input{width:100%;accent-color:var(--teal)}
   .presets{display:flex;flex-wrap:wrap;gap:8px}
-  .presets button{font-family:var(--body);font-size:13px;font-weight:600;border:1.5px solid #cfd6d7;background:#fff;color:#222;border-radius:999px;padding:6px 12px;cursor:pointer}
-  .presets button:hover{border-color:var(--teal);color:var(--teal)}
+  .steps button:hover,.presets button:hover{border-color:var(--teal);color:var(--teal)}
+  .steps button.on:hover{color:#fff}
   .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .metric{background:var(--grey);border-radius:12px;padding:12px}
   .metric b{display:block;font-family:var(--display);font-size:24px;line-height:1.1;color:#000}
   .metric span{font-size:12px;color:#555}
   .metric.bad b{color:var(--red)}
   .pid .note{font-size:13.5px;color:#444;margin:0}
-  .pid .note code{font-family:var(--mono);font-size:12.5px;background:var(--grey);padding:1px 6px;border-radius:5px}
+  .pid .note.small{font-size:12.5px;color:#666}
+  .pid .note code{font-family:var(--mono);font-size:12px;background:var(--grey);padding:1px 6px;border-radius:5px}
 
   /* ---------- EN ACTION ---------- */
+  .vgrid .vcard.wide{grid-column:1/-1}
   .action{padding-block:56px 80px;background:var(--grey)}
   .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.6vw,34px);margin-top:36px}
   .vcard video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px}
@@ -546,26 +558,29 @@
         <article class="card">
           <div class="bar" style="background:var(--slate)"></div>
           <div class="media">
-            <video data-auto muted loop playsinline preload="metadata" poster="assets/img/adaniss_despiece_poster.jpg" src="assets/vid/adaniss_despiece.mp4" aria-label="Vue éclatée animée du bras ADANISS 2R"></video>
+            <video data-auto muted loop playsinline preload="metadata" poster="assets/img/adaniss_trefle_poster.jpg" src="assets/vid/adaniss_trefle.mp4" aria-label="Le bras ADANISS dessine le trèfle au marqueur sur un tableau vertical"></video>
+            <span class="live">Essai réel</span>
           </div>
           <h4>Bras robotique 2R : ADANISS</h4>
-          <p>Bras plan à deux degrés de liberté qui dessine un trèfle : trajectoire polaire paramétrique, cinématique inverse, PID sur ESP32 et carte électronique conçue par l'équipe.</p>
-          <div class="tags">Cinématique inverse · ESP32 · PID · Fusion 360</div>
+          <p>Deux articulations, un marqueur, un tableau vertical : le bras trace un trèfle paramétrable (3 à 7 pétales, échelle, rotation). Conçu à cinq en un semestre, de la mécanique à la commande.</p>
+          <div class="tags">Cinématique inverse · ESP32 · PID · Trajectoire</div>
           <a class="gh" href="https://github.com/NicolasPlata2004/ADANISS-2R" target="_blank" rel="noopener">Voir le code →</a>
         </article>
         <article class="card">
           <div class="bar" style="background:var(--slate)"></div>
-          <div class="media"><img src="assets/img/card_adaniss_robot.jpg" alt="Le bras ADANISS 2R assemblé sur son plan de travail" loading="lazy"></div>
-          <h4>Suivi de trajectoire en trèfle</h4>
-          <p>Profils de mouvement quintiques pour raccorder l'approche et le cycle sans à-coups, et visualisation en temps réel sous MATLAB à 60 Hz par liaison série.</p>
-          <div class="tags">Trajectoire · MATLAB · Temps réel · Liaison série</div>
+          <div class="media">
+            <video data-auto muted loop playsinline preload="metadata" poster="assets/img/adaniss_despiece_poster.jpg" src="assets/vid/adaniss_despiece.mp4" aria-label="Vue éclatée animée du bras ADANISS 2R"></video>
+          </div>
+          <h4>Mécanique et électronique</h4>
+          <p>40 000 paires de longueurs évaluées pour choisir les bras (23 cm), moteurs à l'épaule et courroie vers le coude, acrylique découpé au laser et PETG. ESP32 et deux drivers BTS7960 : boucle à 1 kHz, mesures renvoyées à 60 Hz.</p>
+          <div class="tags">Fusion 360 · Courroie · ESP32 · BTS7960</div>
         </article>
         <article class="card">
           <div class="bar" style="background:var(--slate)"></div>
           <div class="media"><img src="assets/img/card_adaniss_caract.jpg" alt="Gain en fonction du PWM pour l'identification des moteurs" loading="lazy"></div>
           <h4>Identification des moteurs</h4>
-          <p>Chaque articulation identifiée par essais en impulsion (R² > 0,99) : gain, constante de temps et zone morte, puis réglage des correcteurs sur le robot.</p>
-          <div class="tags">Identification · K/s(τs+1) · Zone morte · Données</div>
+          <p>Pas de confiance aveugle dans les fiches techniques : 48 essais en impulsion pour mesurer gain, constante de temps et zone morte. Au coude, la zone morte passe de 15 à 36 PWM selon le sens : c'est la gravité.</p>
+          <div class="tags">Identification · Zone morte · Lieu des racines · PID</div>
         </article>
       </div>
     </div>
@@ -692,27 +707,39 @@
 <section class="pid" id="pid">
   <div class="wrap">
     <h2 class="h-line"><span>Réglez le PID de mon aéropendule</span></h2>
-    <p class="lead">Ce simulateur utilise le modèle que j'ai identifié sur le banc, linéarisé autour de 70°. Déplacez les curseurs : la réponse à un échelon de 10° se recalcule en direct.</p>
+    <p class="lead">Le bras tient à 70° grâce à son hélice. Changez la consigne et réglez le PID : la simulation utilise <strong>mon modèle non linéaire identifié sur le banc</strong>, avec la gravité et la saturation du moteur (PWM entre 0 et 100 %).</p>
     <div class="pid-grid">
       <div class="scope">
-        <canvas id="scope" width="960" height="540" aria-label="Réponse indicielle simulée de l'aéropendule"></canvas>
-        <div class="cap"><span>— consigne 10°</span><span id="capTxt">angle θ(t) [°]</span><span>t [s]</span></div>
+        <div class="scope-head">
+          <span class="goal" id="goal">Objectif : dépassement &lt; 15 %, réponse &lt; 2,5 s, sans saturer</span>
+          <label class="lin"><input type="checkbox" id="showLin"> modèle linéaire</label>
+        </div>
+        <canvas id="scope" width="960" height="640" aria-label="Simulation de l'aéropendule : angle et commande PWM"></canvas>
+        <div class="cap"><span><i class="k-ref"></i>consigne</span><span><i class="k-y"></i>angle θ [°]</span><span><i class="k-u"></i>PWM [%]</span><span id="capLin" hidden><i class="k-lin"></i>linéaire</span></div>
       </div>
       <div class="ctrl">
-        <div class="slider"><label for="kp">Kp <output id="okp">0.28</output></label><input id="kp" type="range" min="0" max="1.5" step="0.01" value="0.28"></div>
-        <div class="slider"><label for="ki">Ki <output id="oki">1.00</output></label><input id="ki" type="range" min="0" max="3" step="0.05" value="1"></div>
-        <div class="slider"><label for="kd">Kd <output id="okd">0.20</output></label><input id="kd" type="range" min="0" max="0.6" step="0.01" value="0.2"></div>
+        <div class="steps" role="group" aria-label="Échelon de consigne">
+          <span>Échelon</span>
+          <button type="button" data-r="5">+5°</button>
+          <button type="button" data-r="10" class="on">+10°</button>
+          <button type="button" data-r="25">+25°</button>
+        </div>
+        <div class="slider"><label for="kp">Kp <output id="okp">0.80</output></label><input id="kp" type="range" min="0" max="3" step="0.01" value="0.8"></div>
+        <div class="slider"><label for="ki">Ki <output id="oki">1.30</output></label><input id="ki" type="range" min="0" max="5" step="0.05" value="1.3"></div>
+        <div class="slider"><label for="kd">Kd <output id="okd">0.25</output></label><input id="kd" type="range" min="0" max="0.6" step="0.01" value="0.25"></div>
         <div class="presets">
-          <button type="button" data-g="0.28,1,0.2">Gains du rapport</button>
-          <button type="button" data-g="0.8,1.3,0.25">Gains du firmware</button>
+          <button type="button" data-g="0.8,1.3,0.25">Réglage du banc</button>
           <button type="button" data-g="0.5,0,0">P seul</button>
+          <button type="button" data-g="0.3,1.0,0.03">Sans dérivée</button>
+          <button type="button" data-g="3,5,0.3">Gains élevés</button>
         </div>
         <div class="metrics">
           <div class="metric" id="mOs"><b>–</b><span>dépassement</span></div>
-          <div class="metric" id="mTs"><b>–</b><span>temps de réponse à 2 %</span></div>
-          <div class="metric" id="mEss"><b>–</b><span>erreur finale</span></div>
+          <div class="metric" id="mTs"><b>–</b><span>réponse à 2 %</span></div>
+          <div class="metric" id="mU"><b>–</b><span>PWM maximal</span></div>
         </div>
-        <p class="note">Modèle : <code>G(s) = 140,3 / (s² + 1,937 s + 31,32)</code>, entrée en % de PWM, sortie en degrés. Correcteur <code>Kp + Ki/s + Kd·Ns/(s+N)</code> avec N = 100.</p>
+        <p class="note">À essayer : « P seul » laisse une erreur finale ; « Sans dérivée » oscille ; « Gains élevés » va plus vite mais sature le moteur à +25° (et, sur le vrai banc, amplifierait le bruit du capteur). Avec « Réglage du banc » à +25°, cochez « modèle linéaire » : il prévoit 7 % de dépassement, le modèle complet 18 %.</p>
+        <p class="note small">Modèle : <code>θ̈ = 2,45·u − 91,6·sin θ − 1,94·θ̇</code> (θ en rad, u en % de PWM), identifié sur le banc (R² = 0,943) ; il faut ≈ 35 % de PWM pour tenir 70°. PID avec dérivée filtrée sur la mesure et anti-emballement.</p>
       </div>
     </div>
   </div>
@@ -726,6 +753,11 @@
       <svg class="doodle" viewBox="0 0 100 50" aria-hidden="true"><path d="M6 36 C 20 8, 36 44, 50 20 C 60 4, 70 40, 88 16"/><path d="M78 12 L 90 15 L 86 27"/></svg>
     </div>
     <div class="vgrid">
+      <div class="vcard wide">
+        <video controls preload="none" playsinline poster="assets/img/feat_adaniss_poster.jpg" src="assets/vid/feat_adaniss.mp4" aria-label="Vidéo : ADANISS 2R, du cahier des charges au tableau"></video>
+        <h4>ADANISS 2R, en 3 minutes</h4>
+        <p>La courbe, la mécanique, l'électronique, l'identification et la commande, jusqu'au trèfle tracé sur le tableau.</p>
+      </div>
       <div class="vcard">
         <video controls preload="none" playsinline poster="assets/img/feat_aeropendulo_poster.jpg" src="assets/vid/feat_aeropendulo.mp4" aria-label="Vidéo : comparaison des lois de commande de l'aéropendule"></video>
         <h4>Aéropendule sur le banc</h4>
@@ -963,59 +995,95 @@
     vids.forEach(function(v){ io.observe(v); });
   })();
 
-  // ---- Simulateur PID sur le modèle identifié de l'aéropendule ----
+  // ---- Simulateur PID : modèle non linéaire identifié de l'aéropendule ----
   (function(){
     var cv=document.getElementById('scope'); if(!cv) return;
     var ctx=cv.getContext('2d');
     var kp=document.getElementById('kp'), ki=document.getElementById('ki'), kd=document.getElementById('kd');
     var okp=document.getElementById('okp'), oki=document.getElementById('oki'), okd=document.getElementById('okd');
-    var T=8, dt=0.0005, R=10, N=100;
-    function simulate(Kp,Ki,Kd){
-      var x1=0,x2=0,I=0,D=0,ePrev=R,ys=[],us=[],n=Math.round(T/dt);
+    var showLin=document.getElementById('showLin'), capLin=document.getElementById('capLin'), goal=document.getElementById('goal');
+    // θ̈ = B·u − G·sin θ − A·θ̇ (rad, %PWM). B = 140,3/57,3 ; G = 31,32/cos 70° ; A = 1,937
+    var B=140.3/57.2958, G=31.32/Math.cos(70*Math.PI/180), A=1.937;
+    var TH0=70*Math.PI/180, UEQ=G*Math.sin(TH0)/B;   // ≈ 35 % de PWM pour tenir 70°
+    var T=8, dt=0.0005, N=40, R=10;
+    function simulate(Kp,Ki,Kd,lin){
+      var th=TH0, w=0, I=0, D=0, yPrev=0, ys=[], us=[], n=Math.round(T/dt), umax=0, sat=0;
       for(var k=0;k<n;k++){
-        var e=R-x1; I+=Ki*e*dt;
-        var de=k>0?(e-ePrev)/dt:0; ePrev=e;
-        D+=dt*N*(Kd*de-D);
-        var u=Kp*e+I+D;
-        var a=140.3*u-1.937*x2-31.32*x1;
-        x2+=a*dt; x1+=x2*dt;
-        if(k%10===0){ ys.push(x1); us.push(u); }
+        var y=(th-TH0)*180/Math.PI, e=R-y;
+        var dy=k>0?(y-yPrev)/dt:0; yPrev=y;
+        D+=dt*N*(-Kd*dy-D);                     // dérivée filtrée, sur la mesure
+        var u=UEQ+Kp*e+I+D, us_=u;
+        if(!lin){ us_=Math.min(100,Math.max(0,u)); if(us_!==u) sat+=dt; else I+=Ki*e*dt; }   // saturation + anti-emballement
+        else I+=Ki*e*dt;
+        if(us_>umax) umax=us_;
+        var acc=lin ? B*(us_-UEQ)-A*w-31.32*(th-TH0) : B*us_-G*Math.sin(th)-A*w;
+        w+=acc*dt; th+=w*dt;
+        if(!isFinite(th)) break;
+        if(k%10===0){ ys.push(y); us.push(us_); }
       }
-      return {y:ys,u:us,step:dt*10};
+      return {y:ys,u:us,step:dt*10,umax:umax,sat:sat};
     }
     function metrics(s){
       var y=s.y, max=-1e9; y.forEach(function(v){ if(v>max) max=v; });
       var os=Math.max(0,(max-R)/R*100), last=0;
       for(var i=0;i<y.length;i++){ if(Math.abs(y[i]-R)>0.02*R) last=i; }
-      var ts=(last+1)*s.step, ess=R-y[y.length-1];
-      return {os:os,ts:ts,ess:ess,settled:last<y.length-5};
+      return {os:os,ts:(last+1)*s.step,settled:last<y.length-5,ess:R-y[y.length-1]};
     }
+    function fmt(v,d){ return v.toFixed(d).replace('.',','); }
     function draw(){
       var Kp=+kp.value,Ki=+ki.value,Kd=+kd.value;
       okp.textContent=Kp.toFixed(2); oki.textContent=Ki.toFixed(2); okd.textContent=Kd.toFixed(2);
-      var s=simulate(Kp,Ki,Kd), m=metrics(s);
-      var W=cv.width,H=cv.height,L=64,Rm=18,Tp=18,B=46, yMin=0, yMax=Math.max(16,Math.ceil(Math.max.apply(null,s.y)/2)*2+2);
-      if(!isFinite(yMax)||yMax>60) yMax=60;
+      var s=simulate(Kp,Ki,Kd,false), m=metrics(s), sl=showLin.checked?simulate(Kp,Ki,Kd,true):null;
+      capLin.hidden=!sl;
+      var fs=Math.max(19,Math.round(12*cv.width/Math.max(1,cv.clientWidth||cv.width)));
+      var W=cv.width,H=cv.height,L=Math.round(22+fs*2.4),Rm=18;
+      var top={y0:16,y1:400}, bot={y0:446,y1:H-Math.round(fs*1.9)};
+      var yAll=s.y.concat(sl?sl.y:[]), yMax=R*1.6, yMin=-R*0.15;
+      yAll.forEach(function(v){ if(isFinite(v)){ if(v>yMax) yMax=v; if(v<yMin) yMin=v; } });
+      yMax=Math.min(yMax,R*3); yMin=Math.max(yMin,-R*2);
       ctx.clearRect(0,0,W,H); ctx.fillStyle='#0f1a1d'; ctx.fillRect(0,0,W,H);
-      var X=function(t){return L+(W-L-Rm)*t/T;}, Y=function(v){return Tp+(H-Tp-B)*(1-(v-yMin)/(yMax-yMin));};
-      ctx.strokeStyle='#23363b'; ctx.lineWidth=1; ctx.font='20px JetBrains Mono, monospace'; ctx.fillStyle='#8aa2a8';
-      for(var t=0;t<=T;t+=1){ ctx.beginPath(); ctx.moveTo(X(t),Tp); ctx.lineTo(X(t),H-B); ctx.stroke(); ctx.fillText(t,X(t)-6,H-16); }
-      var stepY=yMax>30?10:(yMax>16?4:2);
-      for(var v=0;v<=yMax;v+=stepY){ ctx.beginPath(); ctx.moveTo(L,Y(v)); ctx.lineTo(W-Rm,Y(v)); ctx.stroke(); ctx.fillText(v,L-40,Y(v)+7); }
-      ctx.setLineDash([10,8]); ctx.strokeStyle='#E8934A'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(X(0),Y(R)); ctx.lineTo(X(T),Y(R)); ctx.stroke(); ctx.setLineDash([]);
-      ctx.strokeStyle='#5FCEDA'; ctx.lineWidth=4; ctx.lineJoin='round'; ctx.beginPath();
-      for(var i=0;i<s.y.length;i++){ var yy=Math.max(yMin-5,Math.min(yMax+5,s.y[i])); if(i===0) ctx.moveTo(X(0),Y(yy)); else ctx.lineTo(X(i*s.step),Y(yy)); }
-      ctx.stroke();
+      var X=function(t){return L+(W-L-Rm)*t/T;};
+      var Yt=function(v){return top.y0+(top.y1-top.y0)*(1-(v-yMin)/(yMax-yMin));};
+      var Yb=function(u){return bot.y0+(bot.y1-bot.y0)*(1-u/100);};
+      ctx.font=fs+'px JetBrains Mono, monospace'; ctx.lineWidth=1;
+      // grilles
+      ctx.strokeStyle='#22353a'; ctx.fillStyle='#8aa2a8';
+      for(var t=0;t<=T;t+=1){ ctx.beginPath(); ctx.moveTo(X(t),top.y0); ctx.lineTo(X(t),top.y1); ctx.moveTo(X(t),bot.y0); ctx.lineTo(X(t),bot.y1); ctx.stroke(); ctx.fillText(t,X(t)-fs*0.3,H-fs*0.5); }
+      var st=2, px=(top.y1-top.y0)/(yMax-yMin);
+      [2,4,5,10,20].some(function(c){ st=c; return c*px>=fs*2.2; });
+      for(var v=Math.ceil(yMin/st)*st; v<=yMax; v+=st){ ctx.beginPath(); ctx.moveTo(L,Yt(v)); ctx.lineTo(W-Rm,Yt(v)); ctx.stroke(); ctx.fillText((v>0?'+':'')+v,6,Yt(v)+fs*0.35); }
+      [0,50,100].forEach(function(u){ ctx.beginPath(); ctx.moveTo(L,Yb(u)); ctx.lineTo(W-Rm,Yb(u)); ctx.stroke(); ctx.fillText(u,6,Yb(u)+fs*0.35); });
+      // bande ±2 %
+      ctx.fillStyle='#E8934A1a'; ctx.fillRect(L,Yt(R*1.02),W-L-Rm,Yt(R*0.98)-Yt(R*1.02));
+      ctx.setLineDash([10,8]); ctx.strokeStyle='#E8934A'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(X(0),Yt(R)); ctx.lineTo(X(T),Yt(R)); ctx.stroke(); ctx.setLineDash([]);
+      // limites PWM
+      ctx.fillStyle='#D9534F22'; ctx.fillRect(L,Yb(100)-8,W-L-Rm,8); ctx.fillRect(L,Yb(0),W-L-Rm,8);
+      ctx.fillStyle='#8aa2a8'; ctx.fillText('PWM %',L+8,bot.y0+fs*1.1); ctx.fillText('θ − 70°',L+8,top.y0+fs*1.2);
+      function line(arr,Y,step,col,wd,dash){ ctx.strokeStyle=col; ctx.lineWidth=wd; ctx.setLineDash(dash||[]); ctx.lineJoin='round'; ctx.beginPath();
+        for(var i=0;i<arr.length;i++){ var v=arr[i]; if(!isFinite(v)) break; if(i===0) ctx.moveTo(X(0),Y(v)); else ctx.lineTo(X(i*step),Y(v)); } ctx.stroke(); ctx.setLineDash([]); }
+      var clampT=function(v){return Math.max(yMin,Math.min(yMax,v));};
+      if(sl){ line(sl.y.map(clampT),Yt,sl.step,'#7c8f94',3,[6,6]); }
+      line(s.y.map(clampT),Yt,s.step,'#5FCEDA',4);
+      line(s.u,Yb,s.step,'#B9A6F2',3);
+      // segments saturés en rouge
+      ctx.strokeStyle='#ff6b66'; ctx.lineWidth=5;
+      for(var i=1;i<s.u.length;i++){ if(s.u[i]>=99.99||s.u[i]<=0.01){ ctx.beginPath(); ctx.moveTo(X((i-1)*s.step),Yb(s.u[i-1])); ctx.lineTo(X(i*s.step),Yb(s.u[i])); ctx.stroke(); } }
       var set=function(id,val,bad){ var el=document.getElementById(id); el.querySelector('b').textContent=val; el.classList.toggle('bad',!!bad); };
-      var unstable=!isFinite(s.y[s.y.length-1])||Math.abs(s.y[s.y.length-1])>200;
-      if(unstable){ set('mOs','instable',true); set('mTs','—',true); set('mEss','—',true); return; }
-      set('mOs',m.os.toFixed(1).replace('.',',')+' %',m.os>25);
-      set('mTs',m.settled?m.ts.toFixed(2).replace('.',',')+' s':'> 8 s',!m.settled);
-      set('mEss',Math.abs(m.ess).toFixed(2).replace('.',',')+'°',Math.abs(m.ess)>0.2);
+      set('mOs',fmt(m.os,1)+' %',m.os>=15);
+      set('mTs',m.settled?fmt(m.ts,2)+' s':'> 8 s',!m.settled||m.ts>=2.5);
+      set('mU',fmt(s.umax,0)+' %'+(s.sat>0.01?' · saturé':''),s.sat>0.01);
+      var ok=m.os<15&&m.settled&&m.ts<2.5&&Math.abs(m.ess)<0.2&&s.sat<=0.01;
+      goal.classList.toggle('ok',ok);
+      goal.textContent=ok?'Objectif atteint ✓':'Objectif : dépassement < 15 %, réponse < 2,5 s, sans saturer';
     }
     [kp,ki,kd].forEach(function(el){ el.addEventListener('input',draw); });
+    showLin.addEventListener('change',draw);
+    window.addEventListener('resize',function(){ clearTimeout(draw._t); draw._t=setTimeout(draw,150); });
     [].forEach.call(document.querySelectorAll('.presets button'),function(b){
       b.addEventListener('click',function(){ var g=b.getAttribute('data-g').split(','); kp.value=g[0]; ki.value=g[1]; kd.value=g[2]; draw(); });
+    });
+    [].forEach.call(document.querySelectorAll('.steps button'),function(b){
+      b.addEventListener('click',function(){ R=+b.getAttribute('data-r'); [].forEach.call(document.querySelectorAll('.steps button'),function(x){x.classList.toggle('on',x===b);}); draw(); });
     });
     draw();
   })();
